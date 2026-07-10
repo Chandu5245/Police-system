@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>📝 Register</h2>
+
+        <input id="name" placeholder="Name">
+        <input id="email" placeholder="Email">
+        <input id="phone" placeholder="Phone Number">
+        <input id="password" type="password" placeholder="Password">
+
+        <select id="role" onchange="togglePoliceCodeField()">
+            <option value="citizen">Citizen</option>
+            <option value="police">Police</option>
+        </select>
+
+        <input id="policeCode" type="text" placeholder="Police registration code" style="display:none;">
+
+        <button id="registerBtn" onclick="register()">Register</button>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

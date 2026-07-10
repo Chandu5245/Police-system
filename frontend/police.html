@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&family=Inter:wght@400;500;600&display=swap');
+        
+        :root {
+            --primary: #00f0ff;
+            --secondary: #7000ff;
+            --accent: #ff003c;
+            --bg-color: #030014;
+            --glass-bg: rgba(10, 10, 25, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        .main-container {
+            max-width: 1500px !important;
+            width: 95%;
+            font-family: 'Inter', sans-serif;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .police-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid rgba(255,255,255,0.2);
+            border-left: 1px solid rgba(255,255,255,0.2);
+            padding: 25px 40px;
+            border-radius: 20px;
+            color: #fff;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255,255,255,0.02);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .police-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(to right, transparent, var(--primary), var(--secondary), transparent);
+        }
+
+        .police-header h1 {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        .logout-btn {
+            background: linear-gradient(45deg, #ff0844, #ffb199);
+            background-size: 200% auto;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s;
+            box-shadow: 0 10px 20px rgba(255, 8, 68, 0.3);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 8, 68, 0.5);
+            background-position: right center;
+        }
+
+        .filters-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filters-section input,
+        .filters-section select {
+            padding: 14px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .filters-section input:focus,
+        .filters-section select:focus {
+            border-color: var(--primary);
+            background: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3), inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .filters-section select option {
+            background: var(--bg-color);
+            color: white;
+        }
+
+        .filters-section button {
+            padding: 14px 28px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            background-size: 200% auto;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 10px 20px rgba(112, 0, 255, 0.3);
+        }
+
+        .filters-section button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 240, 255, 0.5);
+            background-position: right center;
+        }
+
+        .complaints-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .complaints-table thead {
+            background: rgba(112, 0, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .complaints-table th {
+            padding: 18px 20px;
+            text-align: left;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .complaints-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .complaints-table tr:hover td {
+            background: rgba(0, 240, 255, 0.05);
+            color: #fff;
+        }
+
+        .priority-high { color: var(--accent); font-weight: 700; text-shadow: 0 0 10px rgba(255,0,60,0.5); }
+        .priority-medium { color: #fbbf24; font-weight: 700; text-shadow: 0 0 10px rgba(251,191,36,0.5); }
+        .priority-low { color: #00ff88; font-weight: 700; text-shadow: 0 0 10px rgba(0,255,136,0.5); }
+
+        .status-pending { background: rgba(245, 158, 11, 0.1); color: #fbbf24; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.4); box-shadow: 0 0 10px rgba(245,158,11,0.2); }
+        .status-inprogress { background: rgba(0, 240, 255, 0.1); color: var(--primary); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid rgba(0, 240, 255, 0.4); box-shadow: 0 0 10px rgba(0,240,255,0.2); }
+        .status-resolved { background: rgba(0, 255, 136, 0.1); color: #00ff88; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid rgba(0, 255, 136, 0.4); box-shadow: 0 0 10px rgba(0,255,136,0.2); }
+
+        .action-btn {
+            padding: 8px 16px;
+            font-size: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 8px;
+            transition: all 0.3s;
+            color: white;
+            background-size: 200% auto;
+        }
+
+        .action-btn-start { background-image: linear-gradient(45deg, var(--secondary), var(--primary)); box-shadow: 0 4px 10px rgba(112, 0, 255, 0.3); }
+        .action-btn-start:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0, 240, 255, 0.5); background-position: right center; }
+        
+        .action-btn-resolve { background-image: linear-gradient(45deg, #00b09b, #96c93d); box-shadow: 0 4px 10px rgba(0, 176, 155, 0.3); }
+        .action-btn-resolve:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0, 176, 155, 0.5); background-position: right center; }
+
+        /* Police Station Selection Modal */
+        .station-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(3, 0, 20, 0.85);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .station-modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid rgba(255,255,255,0.2);
+            border-left: 1px solid rgba(255,255,255,0.2);
+            margin: 10% auto;
+            padding: 50px 40px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 480px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(255,255,255,0.02);
+            animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            color: #fff;
+            position: relative;
+        }
+        
+        .station-modal-content::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 26px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+            z-index: -1;
+            background-size: 400%;
+            animation: borderGlow 8s linear infinite;
+            opacity: 0.3;
+            filter: blur(10px);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .station-modal-content h2 {
+            font-family: 'Outfit', sans-serif;
+            color: #fff;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .station-modal-content p {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 35px;
+            font-size: 15px;
+        }
+
+        .station-form-group { margin-bottom: 25px; }
+        .station-form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #e2e8f0;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .station-form-group select,
+        .station-form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            border-radius: 12px;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: all 0.3s;
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .station-form-group select:focus,
+        .station-form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3), inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .station-form-group select option { background: var(--bg-color); color: white; }
+
+        .station-modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .station-modal-buttons button {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s;
+            background-size: 200% auto;
+        }
+
+        .btn-verify-station {
+            background-image: linear-gradient(45deg, var(--secondary), var(--primary));
+            color: white;
+            box-shadow: 0 10px 20px rgba(112, 0, 255, 0.3);
+        }
+
+        .btn-verify-station:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 240, 255, 0.5);
+            background-position: right center;
+        }
+
+        .btn-logout-station {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-logout-station:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .dashboard-container { display: none; }
+        .dashboard-container.active { display: block; animation: fadeIn 0.5s ease; }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid rgba(255,255,255,0.2);
+            border-left: 1px solid rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(0,240,255,0.1) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 240, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-card:hover::before { opacity: 1; }
+
+        .stat-card h3 {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+        }
+
+        .stat-card p {
+            margin: 10px 0 0 0;
+            color: #94a3b8;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body onload="initializePoliceLoginFlow()">
+    <!-- Police Station Selection Modal -->
+    <div id="stationModal" class="station-modal">
+        <div class="station-modal-content">
+            <h2>🚔 Police Station Assignment</h2>
+            <p>Select your police station and verify with your station code</p>
+
+            <div class="station-form-group">
+                <label for="stationSelect">Select Police Station:</label>
+                <select id="stationSelect">
+                    <option value="">-- Choose a Bangalore Station --</option>
+                    <option value="Whitefield">Whitefield Police Station</option>
+                    <option value="Marathahalli">Marathahalli Police Station</option>
+                    <option value="Indiranagar">Indiranagar Police Station</option>
+                    <option value="Koramangala">Koramangala Police Station</option>
+                    <option value="Jayanagar">Jayanagar Police Station</option>
+                    <option value="Yelahanka">Yelahanka Police Station</option>
+                </select>
+            </div>
+
+            <div class="station-form-group">
+                <label for="stationCode">Station Code:</label>
+                <input type="password" id="stationCode" placeholder="Enter station verification code">
+            </div>
+
+            <div class="station-modal-buttons">
+                <button class="btn-verify-station" onclick="verifyStationAndAccess()">Verify & Access</button>
+                <button class="btn-logout-station" onclick="logoutFromStation()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard (shown after verification) -->
+    <div id="mainDashboard" class="dashboard-container">
+        <div class="main-container">
+            <div class="police-header">
+                <h1>Police Complaint Management Dashboard</h1>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div
+                        style="background: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 5px; color: white; font-size: 14px;">
+                        <strong id="stationDisplay">Station: Loading...</strong>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="stats-section">
+                    <div class="stat-card">
+                        <h3 id="totalComplaints">0</h3>
+                        <p>Total Complaints</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="pendingComplaints">0</h3>
+                        <p>Pending</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="inProgressComplaints">0</h3>
+                        <p>In Progress</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="resolvedComplaints">0</h3>
+                        <p>Resolved</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Filters & Search</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="filters-section">
+                            <input type="text" id="searchInput" placeholder="Search by ID, description, or location...">
+                            <select id="priorityFilter">
+                                <option value="">All Priorities</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                            <select id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                            <select id="categoryFilter">
+                                <option value="">All Categories</option>
+                                <option value="Theft">Theft</option>
+                                <option value="Assault">Assault</option>
+                                <option value="Traffic">Traffic Violation</option>
+                                <option value="Harassment">Harassment</option>
+                                <option value="Fraud">Fraud</option>
+                                <option value="Property">Property Damage</option>
+                                <option value="Missing Person">Missing Person</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <button onclick="applyFilters()">Apply Filters</button>
+                            <button onclick="clearFilters()" style="background: #95a5a6;">Clear All</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">All Complaints</h2>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary" onclick="loadComplaints()" style="margin-bottom: 15px;">Refresh
+                            Complaints</button>
+                        <div style="overflow-x: auto;">
+                            <table class="complaints-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Citizen Details</th>
+                                        <th>Description</th>
+                                        <th>Location</th>
+                                        <th>Category</th>
+                                        <th>Priority</th>
+                                        <th>Station</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableData"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

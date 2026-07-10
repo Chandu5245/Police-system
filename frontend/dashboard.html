@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="dashboard-title">User Dashboard</h1>
+        </header>
+
+        <!-- Main Content -->
+        <div class="container">
+            <!-- All Complaints Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">All Complaints</h2>
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-primary" onclick="loadComplaints()">Refresh Complaints</button>
+                    <div style="overflow-x: auto; margin-top: 15px;">
+                        <table class="complaints-table" style="width: 100%; border-collapse: collapse;">
+                            <thead style="background: #667eea; color: white;">
+                                <tr>
+                                    <th style="padding: 10px;">ID</th>
+                                    <th style="padding: 10px;">Description</th>
+                                    <th style="padding: 10px;">Location</th>
+                                    <th style="padding: 10px;">Category</th>
+                                    <th style="padding: 10px;">Priority</th>
+                                    <th style="padding: 10px;">Station</th>
+                                    <th style="padding: 10px;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableData"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assigned Station Section -->
+            <div class="card" id="stationCard" style="display: none; border-top: 4px solid #667eea;">
+                <div class="card-header">
+                    <h2 class="card-title">📍 Assigned Police Station</h2>
+                </div>
+                <div class="card-body">
+                    <div id="stationDetails"
+                        style="background: linear-gradient(135deg, #f5f7ff 0%, #e8f0ff 100%); padding: 20px; border-radius: 8px; border-left: 4px solid #667eea;">
+                        <div style="margin-bottom: 15px;">
+                            <h3 id="stationName" style="margin: 0 0 8px 0; color: #667eea; font-size: 18px;"></h3>
+                            <p id="stationAddress" style="margin: 0 0 10px 0; color: #555; font-size: 14px;"></p>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                            <div style="background: white; padding: 12px; border-radius: 6px; border: 1px solid #ddd;">
+                                <small style="color: #999;">📞 Contact</small>
+                                <p id="stationContact" style="margin: 5px 0 0 0; font-weight: 600; color: #333;"></p>
+                            </div>
+                            <div style="background: white; padding: 12px; border-radius: 6px; border: 1px solid #ddd;">
+                                <small style="color: #999;">⏱️ Status</small>
+                                <p id="stationStatus" style="margin: 5px 0 0 0; font-weight: 600; color: #27ae60;">
+                                    Active</p>
+                            </div>
+                        </div>
+                        <div style="background: white; padding: 12px; border-radius: 6px; border: 1px solid #ddd;">
+                            <small style="color: #999;">📍 Distance from Complaint Location</small>
+                            <p id="stationDistance" style="margin: 5px 0 0 0; font-weight: 600; color: #667eea;"></p>
+                        </div>
+                        <div
+                            style="margin-top: 15px; padding: 12px; background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px; color: #856404; font-size: 13px;">
+                            ✓ Your complaint has been registered with the nearest police station. Officers will be
+                            notified shortly.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register Complaint Section -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Register New Complaint</h2>
+                </div>
+                <div class="card-body">
+                    <input id="desc" class="form-control" placeholder="Description" type="text">
+                    <input id="location" class="form-control" placeholder="Location" type="text">
+                    <select id="category" class="form-control">
+                        <option value="">Select Category</option>
+                        <option value="Theft">Theft</option>
+                        <option value="Assault">Assault</option>
+                        <option value="Traffic">Traffic Violation</option>
+                        <option value="Harassment">Harassment</option>
+                        <option value="Fraud">Fraud</option>
+                        <option value="Property">Property Damage</option>
+                        <option value="Missing Person">Missing Person</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <div id="map"
+                        style="width: 100%; height: 300px; border-radius: 8px; margin-bottom: 15px; display: none;">
+                    </div>
+                    <select id="priority" class="form-control">
+                        <option value="">Select Priority</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                    <input id="image" class="form-control" type="file">
+                    <button class="btn btn-primary" onclick="showMap()">Select Location on Map</button>
+                    <button class="btn btn-success" onclick="submitComplaint()">Submit Complaint</button>
+                    <div id="assignedStation" style="margin-top: 15px;"></div>
+                </div>
+            </div>
+
+            <!-- Emergency Section -->
+            <div class="card emergency-card">
+                <div class="card-header">
+                    <h2 class="card-title">Emergency</h2>
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-danger sos-btn" onclick="sendSOS()">SEND SOS</button>
+                    <div id="sosStatus" style="margin-top: 15px; color: #333; font-size: 14px;"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <button id="chatbotIcon" class="floating-chat-icon" onclick="toggleChatbot()" title="Open Police Assistant Bot">
+        🤖
+    </button>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbotModal" class="chatbot-modal" style="display: none;">
+        <!-- Chatbot Section -->
+        <div class="card" style="border-top: 4px solid #11998e; margin: 0;">
+            <div class="card-header"
+                style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); position: relative; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 1.8em;">🤖</span>
+                    <div>
+                        <h2 class="card-title" style="margin: 0;">Police Assistant Bot</h2>
+                        <small style="color: #ddd; font-size: 12px;">Online & Ready to Help</small>
+                    </div>
+                </div>
+                <button class="chatbot-close-btn" onclick="toggleChatbot()"
+                    style="background: none; border: none; font-size: 24px; cursor: pointer; color: white;">✕</button>
+            </div>
+            <div class="card-body">
+                <div id="chat"
+                    style="background: #f5f5f5; padding: 15px; border-radius: 8px; height: 300px; overflow-y: auto; margin-bottom: 15px; border: 1px solid #ddd; position: relative;">
+                    <div style="text-align: center; padding: 20px; color: #999;">
+                        <div style="font-size: 2.5em; margin-bottom: 10px;">🤖</div>
+                        <p style="margin: 0;"><strong>Police Assistant Bot</strong></p>
+                        <small>Ask me anything about complaints, emergencies, or safety!</small>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <input id="msg" class="form-control" placeholder="Ask me anything..." type="text"
+                        style="margin-bottom: 0;" onkeypress="if(event.key === 'Enter') chat()">
+                    <button class="btn btn-primary" onclick="chat()" style="width: auto; padding: 10px 20px;">💬
+                        Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAL3K42VzCjGiBuD_5jgheBZc0uNqoA7Ns"></script>
+</body>
+
+</html>
