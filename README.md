@@ -14,18 +14,25 @@
 # 🌟 Features
 
 ## 👤 Citizen Module
-- 🔐 Secure Login & Registration
-- 📝 Register Police Complaints
-- 📎 Upload Complaint Evidence
-- 📍 Track Complaint Status
-- 👤 Citizen Dashboard
+
+* 🔐 Secure Login & Registration
+* 📝 Register Police Complaints
+* 📎 Upload Complaint Evidence
+* 📍 Live Location Tracking
+* 🚨 Emergency SOS
+* 📍 Track Complaint Status
+* 👤 Citizen Dashboard
+* 🤖 AI Chatbot Support
 
 ## 👮 Police Module
-- 🔑 Police Login
-- 📂 View Registered Complaints
-- 🔄 Update Complaint Status
-- 📊 Police Dashboard
-- 📋 Complaint Monitoring
+
+* 🔑 Police Login
+* 📂 View Registered Complaints
+* 🔄 Update Complaint Status
+* 📊 Police Dashboard
+* 📋 Complaint Monitoring
+* 📍 Access Complaint Location
+
 
 ---
 
@@ -140,11 +147,8 @@ http://127.0.0.1:5000
 # 🚀 Future Enhancements
 
 - 📱 OTP Authentication
-- 🤖 AI Chatbot Support
-- 📍 Live Location Tracking
 - 📧 Email Notifications
 - 📲 SMS Alerts
-- 🚨 Emergency SOS
 - 📊 Crime Analytics Dashboard
 - 🗺️ Nearby Police Station Finder
 - 🔔 Real-time Complaint Updates
